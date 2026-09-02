@@ -1,11 +1,18 @@
 import pytest
 import pandas as pd
-from bbref import Stats
+from stats_api import PlayerStats
 
-class Player():
-    def __init__(self):
-        self.data = init_player_data()
+# factory fixture
+@pytest.fixture(scope='session')
+def bbr():
+    def query(name:str):
+        return PlayerStats().get_player_bbr(name)
+    return query
 
-@pytest.fixture
-def init_player_data():
-    return Stats().get_player_bbr("Barry Bonds")
+
+
+@pytest.fixture(scope='session')
+def savant():
+    def query(name:str):
+            return PlayerStats().get_player_bbr(name)
+    return query
